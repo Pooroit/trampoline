@@ -1,6 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
+import Modal from "./Modal";
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  onOpenBooking?: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenModal = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setIsModalOpen(true);
+  };
+
+  const handleOpenPricingModal = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (onOpenBooking) {
+      onOpenBooking();
+    } else {
+      // fallback, если пропс не передан
+      alert("Открытие бронирования");
+    }
+  };
+
   return (
     <header className="header">
       <div className="logo">
@@ -10,10 +32,16 @@ const Header: React.FC = () => {
         </div>
       </div>
       <nav className="nav-links">
-        <a href="#">Залы</a>
-        <a href="#">Расписание</a>
-        <a href="#">Цены</a>
-        <a href="#">Контакты</a>
+        <a href="#" id="openModal" onClick={handleOpenModal}>
+          Залы
+        </a>
+        {isModalOpen && <Modal onClose={() => setIsModalOpen(false)} />}
+
+        <a href="#" onClick={handleOpenPricingModal}>
+          Цены
+        </a>
+
+        <a href="#info-block">Контакты</a>
       </nav>
     </header>
   );

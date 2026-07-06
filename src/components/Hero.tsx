@@ -1,8 +1,16 @@
 import React from "react";
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenBooking?: () => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const handleBooking = (): void => {
-    alert("🎪 Спасибо! Мы свяжемся с вами для бронирования!");
+    if (onOpenBooking) {
+      onOpenBooking();
+    } else {
+      alert("🎪 Спасибо! Мы свяжемся с вами для бронирования!");
+    }
   };
 
   return (

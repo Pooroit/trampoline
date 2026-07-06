@@ -1,0 +1,294 @@
+/* Modal.css - модальное окно относительно шапки */
+
+/* Обертка-контейнер для модального окна (относительно шапки) */
+.modal-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Затемнение фона - теперь относительно шапки */
+.modal-overlay {
+  position: absolute;
+  top: 100%; /* Сразу под шапкой */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 300px;
+  max-width: 550px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start; /* Выравнивание сверху */
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 10px; /* Отступ от шапки */
+}
+
+/* Контент модального окна */
+.modal-content {
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  padding: 40px 35px 35px;
+  border-radius: 16px;
+  width: 100%;
+  position: relative;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Стрелка-треугольник сверху (указывает на шапку) */
+.modal-content::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #ffffff;
+  filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Кнопка закрытия */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+  color: #666;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: rgba(255, 0, 0, 0.1);
+  color: #e74c3c;
+  transform: rotate(90deg);
+}
+
+.modal-close:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Заголовок */
+.modal-content h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 8px 0;
+  padding-right: 30px;
+}
+
+.modal-content h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* Текст */
+.modal-content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  margin: 16px 0 0 0;
+}
+
+/* Список залов */
+.halls-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+}
+
+.halls-list li {
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 4px solid #f39c12;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.halls-list li:hover {
+  transform: translateX(5px);
+}
+
+.halls-list .hall-icon {
+  font-size: 20px;
+}
+
+.halls-list .hall-info {
+  flex: 1;
+}
+
+.halls-list .hall-name {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.halls-list .hall-desc {
+  font-size: 14px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* Для центрированного модального окна */
+.pricing-modal-overlay.overlay-center {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.pricing-modal-overlay.overlay-center .pricing-modal-content {
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Убираем стрелку для центрированного модального окна */
+.pricing-modal-overlay.overlay-center .pricing-modal-content::before {
+  display: none;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 480px) {
+  .pricing-modal .pricing-grid {
+    grid-template-columns: 1fr; /* Одна колонка на маленьких экранах */
+  }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 768px) {
+  .modal-overlay {
+    min-width: 280px;
+    max-width: 450px;
+    margin-top: 8px;
+  }
+
+  .modal-content {
+    padding: 30px 25px 25px;
+  }
+
+  .modal-content h2 {
+    font-size: 24px;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    top: 10px;
+    right: 14px;
+  }
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 480px) {
+  .modal-overlay {
+    min-width: 250px;
+    max-width: 320px;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 12px;
+  }
+
+  .modal-content {
+    padding: 25px 20px 20px;
+    border-radius: 12px;
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+  }
+
+  .modal-content p {
+    font-size: 14px;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    top: 8px;
+    right: 10px;
+  }
+
+  .halls-list li {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Скролл для длинного контента */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}

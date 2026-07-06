@@ -2,7 +2,7 @@ import React from "react";
 
 const InfoBlock: React.FC = () => {
   return (
-    <div className="info-block">
+    <div className="info-block" id="info-block">
       <div className="info-item">
         <span className="emoji-big">🕒</span>
         <div className="text">

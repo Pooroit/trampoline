@@ -1,0 +1,767 @@
+/* Основной контейнер модального окна */
+.pricing-modal-overlay {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 650px;
+  max-width: 90vw;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  padding: 24px;
+  z-index: 1000;
+  margin-top: 12px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Контент модалки */
+.pricing-modal-content {
+  background: #ffffff;
+  padding: 40px 35px 35px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Стрелка-треугольник */
+.pricing-modal-content::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 12px solid #ffffff;
+}
+
+/* Заголовок */
+.pricing-modal-content .modal-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #01011b;
+  margin: 0 0 4px 0;
+  padding-right: 30px;
+  font-family: "Gotham", sans-serif;
+}
+
+.pricing-modal-content .modal-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0 0 24px 0;
+}
+
+/* Сетка цен */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* Карточка тарифа */
+.price-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px 18px 18px;
+  text-align: center;
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: #0971fa;
+}
+
+.price-card.popular {
+  border-color: #0971fa;
+  background: linear-gradient(145deg, #f0f7ff, #ffffff);
+}
+
+.price-card.popular::after {
+  content: "🔥 Популярный";
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: #0971fa;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.price-name {
+  font-weight: 600;
+  color: #01011b;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.price-amount {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0971fa;
+  margin-bottom: 4px;
+}
+
+.price-amount .currency {
+  font-size: 16px;
+  font-weight: 400;
+  color: #666;
+}
+
+.price-desc {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.price-guests {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 500;
+  background: #f1f2f6;
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+
+/* Кнопка закрытия */
+.pricing-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pricing-modal-close:hover {
+  background: rgba(255, 0, 0, 0.1);
+  color: #e74c3c;
+  transform: rotate(90deg);
+}
+
+/* Кнопка "Выбрать" */
+.price-card .select-btn {
+  margin-top: 12px;
+  background: #0971fa;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 100%;
+}
+
+.price-card .select-btn:hover {
+  background: #0558c4;
+}
+
+/* Бейджи */
+.price-badge {
+  display: inline-block;
+  background: #ff6b35;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.price-badge.sale {
+  background: #e74c3c;
+}
+
+.price-badge.new {
+  background: #2ecc71;
+}
+
+/* Прогресс-бар */
+.step-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding: 0 20px;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #999;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.step-dot.active {
+  background: #0971fa;
+  color: white;
+  box-shadow: 0 0 0 4px rgba(9, 113, 250, 0.2);
+}
+
+.step-dot.completed {
+  background: #2ecc71;
+  color: white;
+}
+
+.step-line {
+  flex: 1;
+  height: 3px;
+  background: #e0e0e0;
+  margin: 0 -2px;
+  transition: background 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.step-line.completed {
+  background: #2ecc71;
+}
+
+/* Контент шага */
+.step-content {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.step-content h3 {
+  font-size: 24px;
+  color: #01011b;
+  margin: 0 0 4px 0;
+}
+
+.step-subtitle {
+  color: #666;
+  margin: 0 0 20px 0;
+  font-size: 14px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #0971fa;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 12px 0;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #0558c4;
+}
+
+/* Сетка залов */
+.halls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.halls-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.halls-grid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 2px;
+}
+
+.hall-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hall-card:hover {
+  border-color: #0971fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.hall-icon {
+  font-size: 32px;
+}
+
+.hall-name {
+  font-weight: 600;
+  color: #01011b;
+  font-size: 15px;
+}
+
+.hall-metro {
+  font-size: 13px;
+  color: #555;
+}
+
+.hall-address {
+  font-size: 12px;
+  color: #888;
+}
+
+.hall-select-btn {
+  margin-top: 6px;
+  color: #0971fa;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: right;
+}
+
+/* Выбор даты */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.date-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.date-card:hover {
+  border-color: #0971fa;
+}
+
+.date-card.active {
+  border-color: #0971fa;
+  background: #e8f0fe;
+}
+
+.date-day {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.date-number {
+  font-size: 16px;
+  font-weight: 600;
+  color: #01011b;
+}
+
+/* Выбор времени */
+.time-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #01011b;
+  margin: 0 0 8px 0;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.time-slot {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.time-slot:hover {
+  border-color: #0971fa;
+}
+
+.time-slot.active {
+  border-color: #0971fa;
+  background: #e8f0fe;
+  color: #0971fa;
+}
+
+/* Кнопка "Далее" */
+.next-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: #0971fa;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.next-btn:hover:not(:disabled) {
+  background: #0558c4;
+}
+
+.next-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Форма регистрации */
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #01011b;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0971fa;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: #0971fa;
+  text-decoration: none;
+}
+
+.checkbox-label a:hover {
+  text-decoration: underline;
+}
+
+/* Сводка бронирования */
+.booking-summary {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.summary-item.total {
+  border-top: 2px solid #e0e0e0;
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 16px;
+}
+
+.summary-item.total .summary-value {
+  color: #0971fa;
+  font-weight: 700;
+}
+
+.summary-label {
+  color: #666;
+}
+
+.summary-value {
+  color: #01011b;
+  font-weight: 500;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 14px;
+  background: #0971fa;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 8px;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: #0558c4;
+}
+
+.confirm-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Шаг успеха */
+.success-step {
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.booking-details {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.detail-item span:last-child {
+  font-weight: 500;
+  color: #01011b;
+}
+
+.success-note {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+  .halls-grid {
+    grid-template-columns: 1fr;
+    max-height: 300px;
+  }
+
+  .date-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .date-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step-progress {
+    padding: 0 10px;
+  }
+
+  .step-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 768px) {
+  .pricing-modal-overlay {
+    width: 450px;
+    padding: 16px;
+  }
+
+  .pricing-modal-content {
+    padding: 30px 20px 25px;
+  }
+
+  .pricing-modal-content .modal-title {
+    font-size: 26px;
+  }
+
+  .pricing-grid {
+    gap: 12px;
+  }
+
+  .price-card {
+    padding: 16px 14px;
+  }
+
+  .price-amount {
+    font-size: 22px;
+  }
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 480px) {
+  .pricing-modal-overlay {
+    width: 320px;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 12px;
+  }
+
+  .pricing-modal-content {
+    padding: 20px 15px 18px;
+    border-radius: 12px;
+  }
+
+  .pricing-modal-content .modal-title {
+    font-size: 20px;
+  }
+
+  .pricing-modal-content .modal-subtitle {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .price-card {
+    padding: 14px 12px;
+  }
+
+  .price-amount {
+    font-size: 20px;
+  }
+
+  .price-name {
+    font-size: 14px;
+  }
+
+  .price-desc {
+    font-size: 12px;
+  }
+
+  .pricing-modal-close {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    top: 8px;
+    right: 10px;
+  }
+
+  .price-card.popular::after {
+    font-size: 9px;
+    padding: 2px 10px;
+    top: -8px;
+    right: 6px;
+  }
+}
